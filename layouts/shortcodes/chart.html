@@ -1,0 +1,11 @@
+{{/* Inner content is a Chart.js config in native { type, data, options } form. Colors are left to assets/js/charts.js, which resolves them from the active catppuccin CSS custom properties. */}}
+{{- $count := .Page.Store.Get "chartCount" | default 0 -}}
+{{- .Page.Store.Set "chartCount" (add $count 1) -}}
+{{- .Page.Store.Set "hasChart" true -}}
+{{- $id := printf "chart-%d" $count -}}
+<figure class="chart">
+  <canvas id="{{ $id }}"></canvas>
+  <script type="application/json" data-chart-config="{{ $id }}">
+    {{- ((.Inner | transform.Unmarshal) | jsonify) | safeJS -}}
+  </script>
+</figure>

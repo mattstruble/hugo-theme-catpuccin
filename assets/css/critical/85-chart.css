@@ -1,0 +1,8 @@
+.chart {
+  display: block;
+  max-width: 100%;
+}
+
+.chart canvas {
+  max-width: 100%;
+}

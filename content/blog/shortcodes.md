@@ -363,3 +363,93 @@ gitGraph
     commit
     commit
 {{< /mermaid >}}
+
+## Chart
+
+The `chart` shortcode renders an interactive
+[Chart.js](https://www.chartjs.org/) chart. The shortcode body is a Chart.js
+configuration object in its native `{ type, data, options }` format.
+
+Colors are not part of the payload: they are resolved from the catppuccin CSS
+custom properties of the active theme, and re-resolved when the theme changes.
+Any color you set in the payload wins over the theme color.
+
+### Bar chart
+
+```markdown
+{{</* chart */>}}
+{
+  "type": "bar",
+  "data": {
+    "labels": ["Alpha", "Beta", "Gamma", "Delta"],
+    "datasets": [
+      { "label": "Series A", "data": [12, 19, 3, 5] },
+      { "label": "Series B", "data": [2, 8, 15, 11] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": {
+      "y": { "beginAtZero": true, "title": { "display": true, "text": "Count" } }
+    }
+  }
+}
+{{</* /chart */>}}
+```
+
+{{< chart >}}
+{
+  "type": "bar",
+  "data": {
+    "labels": ["Alpha", "Beta", "Gamma", "Delta"],
+    "datasets": [
+      { "label": "Series A", "data": [12, 19, 3, 5] },
+      { "label": "Series B", "data": [2, 8, 15, 11] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": {
+      "y": { "beginAtZero": true, "title": { "display": true, "text": "Count" } }
+    }
+  }
+}
+{{< /chart >}}
+
+### Line chart
+
+```markdown
+{{</* chart */>}}
+{
+  "type": "line",
+  "data": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "datasets": [
+      { "label": "Uptime %", "data": [99.2, 99.8, 97.4, 99.9, 99.5, 100] },
+      { "label": "Latency ms", "data": [180, 165, 240, 150, 172, 141] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": { "y": { "beginAtZero": true } }
+  }
+}
+{{</* /chart */>}}
+```
+
+{{< chart >}}
+{
+  "type": "line",
+  "data": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "datasets": [
+      { "label": "Uptime %", "data": [99.2, 99.8, 97.4, 99.9, 99.5, 100] },
+      { "label": "Latency ms", "data": [180, 165, 240, 150, 172, 141] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": { "y": { "beginAtZero": true } }
+  }
+}
+{{< /chart >}}

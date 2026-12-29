@@ -15,6 +15,7 @@
 {{ $bundle := slice $prism | resources.Concat "js/main.js" | js.Build $jsBuildOptions }}
 {{ $flexsearch := resources.Get "js/flexsearch.js" | resources.ExecuteAsTemplate "js/flexsearch.js" . | js.Build $jsBuildOptions }}
 {{ $mermaid := resources.Get "js/mermaid.js" | resources.ExecuteAsTemplate "js/mermaid.js" . | js.Build $jsBuildOptions }}
+{{ $charts := resources.Get "js/charts.js" | js.Build $jsBuildOptions }}
 
 {{ if hugo.IsProduction }}
   {{ $bundle = $bundle | fingerprint "sha512" }}
@@ -30,6 +31,11 @@
 
 {{- if .Store.Get "hasMermaid" -}}
 <script src="{{ $mermaid.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $mermaid.Data.Integrity }}"{{ end }}></script>
+{{- end -}}
+
+{{- if .Store.Get "hasChart" -}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{{ $charts.RelPermalink }}"></script>
 {{- end -}}
 
 
