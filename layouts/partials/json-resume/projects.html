@@ -1,0 +1,49 @@
+{{/* Project-level override of hugo-mod-json-resume: the module partial uses .Site.Data (removed in Hugo 0.156); this hugo.Data copy shadows the module template until upstream ships a fix, then it can be removed. */}}
+{{ $cv := index hugo.Data.json_resume $.Site.Language.Lang }}
+{{ with $cv.projects }}
+  <div class="jr__list jr-projects__list">
+    {{ range . }}
+      <div class="jr__item jr-projects__item">
+        <div class="jr__item-meta">
+          <div class="jr-projects__roles">
+            {{ delimit .roles ", " }}
+          </div>
+          {{ partial "json-resume/duration.html" (dict "context" . "site" $.Site) }}
+          <div class="jr-projects__name">
+            {{ if .url }}
+              <a href="{{ .url }}">{{ .name }}</a>
+            {{ else }}
+              <span>{{ .name }}</span>
+            {{ end }}
+            {{ with .type }}
+              ({{ . }})
+            {{ end }}
+            {{ with .description }}
+              <span>—</span>
+              <span class="jr-projects__description">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ with .entity }}
+            <div class="jr-projects__entity">{{ . }}</div>
+          {{ end }}
+        </div>
+
+        <div class="jr__item-content">
+          {{ with .highlights }}
+            <ul>
+              {{ range . }}
+                <li>{{ . }}</li>
+              {{ end }}
+            </ul>
+          {{ end }}
+        </div>
+
+        {{ with .keywords }}
+          <p>
+            {{ delimit . ", " }}
+          </p>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+{{ end }}
