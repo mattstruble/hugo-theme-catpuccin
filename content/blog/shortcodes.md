@@ -372,7 +372,13 @@ configuration object in its native `{ type, data, options }` format.
 
 Colors are not part of the payload: they are resolved from the catppuccin CSS
 custom properties of the active theme, and re-resolved when the theme changes.
-Any color you set in the payload wins over the theme color.
+A color you set in the payload wins over the theme color when it is authored
+on a property the theme writes explicitly: dataset `borderColor` /
+`backgroundColor`, the legend label color
+(`options.plugins.legend.labels.color`), and per-scale `ticks.color`,
+`grid.color`, and `title.color`. The chart-wide `options.color` is honored
+for chart-wide text but does not cascade into the legend labels or scale
+elements, which are themed per-property.
 
 ### Bar chart
 

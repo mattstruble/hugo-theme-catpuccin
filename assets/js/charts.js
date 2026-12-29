@@ -26,7 +26,11 @@ const isSet = (value) =>
   !(Array.isArray(value) && value.length === 0);
 
 // Colors the payload doesn't set explicitly come from the active catppuccin
-// palette, so author-specified colors always win. `config` is the pristine
+// palette. A color authored on a property the theme writes explicitly wins:
+// dataset borderColor/backgroundColor, legend label color, and per-scale
+// ticks/grid/title color. The chart-wide options.color is honored for
+// chart-wide text but does not cascade into the per-property legend and scale
+// overwrites. `config` is the pristine
 // parsed payload: theme colors are derived from it, never from the chart state
 // a previous pass already colored.
 const chart_applyTheme = (chart, config, theme) => {
