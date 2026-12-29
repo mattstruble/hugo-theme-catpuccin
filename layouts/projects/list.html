@@ -5,6 +5,5 @@
       <div>{{ . }}</div>
     {{ end }}
   </div>
-  {{- .Page.Store.Set "hasMasonry" true -}}
   {{ partial "project-list.html" .Paginator }}
 {{ end }}
