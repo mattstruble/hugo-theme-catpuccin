@@ -33,7 +33,13 @@ const chart_applyTheme = (chart, config, theme) => {
   const { options } = chart;
 
   options.color = theme.textColor;
-  if (isSet(options.plugins?.legend?.labels)) {
+  // Legend text follows the theme unless the payload authored a color for it;
+  // an author-set legend color wins, matching the documented contract.
+  const authoredLegendLabels = config.options?.plugins?.legend?.labels;
+  if (
+    isSet(options.plugins?.legend?.labels) &&
+    !isSet(authoredLegendLabels?.color)
+  ) {
     options.plugins.legend.labels.color = theme.textColor;
   }
   for (const scale of Object.values(options.scales ?? {})) {
@@ -56,17 +62,36 @@ const chart_applyTheme = (chart, config, theme) => {
     if (config.type === "line") {
       dataset.backgroundColor = "transparent";
       dataset.fill = false;
+    } else {
+      // Bar (and other non-line) marks paint with backgroundColor; their
+      // borderWidth defaults to 0, so borderColor alone would leave them
+      // unfilled. Give them a themed fill instead of Chart.js's default.
+      dataset.backgroundColor = fallback;
     }
   });
 };
 
 const charts = [];
 
+// Re-theme and repaint one chart, isolating failures so a throw on one chart
+// doesn't skip the charts after it (init path and themechange alike).
+const chart_retheme = (entry) => {
+  const { chart, config } = entry;
+  try {
+    chart_applyTheme(chart, config, chart_resolveThemeVariables());
+    chart.update();
+  } catch (error) {
+    console.error("Chart.js: failed to retheme chart", error);
+  }
+};
+
 const chart_initializeAndRun = () => {
   if (!window.Chart) {
+    console.warn(
+      "Chart.js: library not loaded (CDN fetch failed?); charts will not render.",
+    );
     return;
   }
-  const theme = chart_resolveThemeVariables();
 
   document.querySelectorAll("canvas[id^='chart-']").forEach((canvas) => {
     if (canvas.dataset.chartInitialized) {
@@ -86,9 +111,17 @@ const chart_initializeAndRun = () => {
       // Chart.js gets a deep copy because theming writes into the chart's
       // dataset objects, and `config` must stay pristine so every later theme
       // pass can still tell author-set colors from theme-set ones.
-      chart = new window.Chart(canvas, structuredClone(config));
-      chart_applyTheme(chart, config, theme);
-      chart.update();
+      const cloned = structuredClone(config);
+      // Chart.js 4.4.x ships a colors plugin that colorizes every dataset in
+      // beforeLayout, inside the Chart constructor — before chart_applyTheme
+      // runs. Disable it on the cloned config *before* construction so the
+      // catppuccin palette is the only source of colors; doing it after would
+      // be too late.
+      cloned.options = cloned.options ?? {};
+      cloned.options.plugins = cloned.options.plugins ?? {};
+      cloned.options.plugins.colors = cloned.options.plugins.colors ?? {};
+      cloned.options.plugins.colors.enabled = false;
+      chart = new window.Chart(canvas, cloned);
     } catch (error) {
       // Covers JSON syntax *and* configs Chart.js rejects (unknown type,
       // missing data). Isolating the throw here keeps one bad chart from
@@ -98,18 +131,16 @@ const chart_initializeAndRun = () => {
     }
 
     canvas.dataset.chartInitialized = "true";
-    charts.push({ chart, config });
+    const entry = { chart, config };
+    charts.push(entry);
+    chart_retheme(entry);
   });
 };
 
 // assets/js/dark-mode.js dispatches this after swapping the data-theme
 // attribute, so the freshly resolved CSS variables are the new palette.
 document.addEventListener("themechange", () => {
-  const theme = chart_resolveThemeVariables();
-  charts.forEach(({ chart, config }) => {
-    chart_applyTheme(chart, config, theme);
-    chart.update();
-  });
+  charts.forEach((entry) => chart_retheme(entry));
 });
 
 chart_initializeAndRun();
