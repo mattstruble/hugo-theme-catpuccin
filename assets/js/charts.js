@@ -76,10 +76,14 @@ const chart_applyTheme = (chart, config, theme) => {
     if (config.type === "line") {
       dataset.backgroundColor = "transparent";
       dataset.fill = false;
-    } else if (config.type === "pie" || config.type === "doughnut") {
-      // Pie/doughnut index backgroundColor per slice, so a single scalar
-      // fill would paint every segment the same color. Give each data point
-      // its own palette color, cycling when there are more slices than
+    } else if (
+      config.type === "pie" ||
+      config.type === "doughnut" ||
+      config.type === "polarArea"
+    ) {
+      // Pie/doughnut/polarArea index backgroundColor per slice, so a single
+      // scalar fill would paint every segment the same color. Give each data
+      // point its own palette color, cycling when there are more slices than
       // palette entries.
       const points = Array.isArray(authored.data) ? authored.data : [];
       dataset.backgroundColor = Array.from(
