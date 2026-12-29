@@ -31,21 +31,35 @@ const isSet = (value) =>
 // a previous pass already colored.
 const chart_applyTheme = (chart, config, theme) => {
   const { options } = chart;
+  const authoredOptions = config.options ?? {};
 
-  options.color = theme.textColor;
+  // Chart-wide text color follows the theme unless the payload authored one;
+  // an author-set color wins, matching the documented contract.
+  if (!isSet(authoredOptions.color)) {
+    options.color = theme.textColor;
+  }
   // Legend text follows the theme unless the payload authored a color for it;
   // an author-set legend color wins, matching the documented contract.
-  const authoredLegendLabels = config.options?.plugins?.legend?.labels;
+  const authoredLegendLabels = authoredOptions.plugins?.legend?.labels;
   if (
     isSet(options.plugins?.legend?.labels) &&
     !isSet(authoredLegendLabels?.color)
   ) {
     options.plugins.legend.labels.color = theme.textColor;
   }
-  for (const scale of Object.values(options.scales ?? {})) {
-    scale.ticks = { ...scale.ticks, color: theme.textColor };
-    scale.grid = { ...scale.grid, color: theme.gridColor };
-    scale.title = { ...scale.title, color: theme.textColor };
+  // Scale ticks/grid/title follow the theme per-property unless the payload
+  // authored a color for that scale; author-set colors win.
+  for (const [id, scale] of Object.entries(options.scales ?? {})) {
+    const authoredScale = authoredOptions.scales?.[id] ?? {};
+    if (!isSet(authoredScale.ticks?.color)) {
+      scale.ticks = { ...scale.ticks, color: theme.textColor };
+    }
+    if (!isSet(authoredScale.grid?.color)) {
+      scale.grid = { ...scale.grid, color: theme.gridColor };
+    }
+    if (!isSet(authoredScale.title?.color)) {
+      scale.title = { ...scale.title, color: theme.textColor };
+    }
   }
 
   const authoredDatasets = config.data?.datasets ?? [];
