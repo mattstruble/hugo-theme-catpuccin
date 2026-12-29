@@ -76,6 +76,16 @@ const chart_applyTheme = (chart, config, theme) => {
     if (config.type === "line") {
       dataset.backgroundColor = "transparent";
       dataset.fill = false;
+    } else if (config.type === "pie" || config.type === "doughnut") {
+      // Pie/doughnut index backgroundColor per slice, so a single scalar
+      // fill would paint every segment the same color. Give each data point
+      // its own palette color, cycling when there are more slices than
+      // palette entries.
+      const points = Array.isArray(authored.data) ? authored.data : [];
+      dataset.backgroundColor = Array.from(
+        { length: points.length },
+        (_, i) => theme.palette[i % theme.palette.length],
+      );
     } else {
       // Bar (and other non-line) marks paint with backgroundColor; their
       // borderWidth defaults to 0, so borderColor alone would leave them
