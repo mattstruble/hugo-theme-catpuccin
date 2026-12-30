@@ -12,6 +12,8 @@
 {{ if hugo.IsProduction }}
   {{ $bundle = $bundle | fingerprint "sha512" }}
   {{ $flexsearch = $flexsearch | fingerprint "sha512" }}
+  {{ $mermaid = $mermaid | fingerprint "sha512" }}
+  {{ $charts = $charts | fingerprint "sha512" }}
 {{ end }}
 
 
@@ -26,6 +28,6 @@
 {{- end -}}
 
 {{- if .Store.Get "hasChart" -}}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="{{ $charts.RelPermalink }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{{ $charts.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $charts.Data.Integrity }}"{{ end }}></script>
 {{- end -}}
