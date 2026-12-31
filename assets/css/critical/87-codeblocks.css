@@ -1,0 +1,79 @@
+/* Code card: a titled code block with an optional Given / Return line */
+.codecard {
+  margin: 1.5rem 0;
+  border: 1px solid var(--bg4);
+  border-radius: 6px;
+  background-color: var(--bg0);
+  overflow: hidden;
+}
+
+.codecard-title {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--bg4);
+  background-color: var(--bg3);
+  color: var(--fg2);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.codecard-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.5rem 1rem 0;
+  color: var(--fg1);
+  font-size: 0.9rem;
+}
+
+.codecard-meta strong {
+  color: var(--fg2);
+}
+
+.codecard-body pre {
+  margin: 0.5rem 0 0;
+  border-radius: 0;
+}
+
+/* Code tabs: one visible panel at a time, switched by buttons */
+.codetabs {
+  margin: 1.5rem 0;
+}
+
+.codetabs-bar {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--bg4);
+  overflow-x: auto;
+}
+
+.codetabs-tab {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background-color: transparent;
+  color: var(--fg2);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.codetabs-tab:hover {
+  color: var(--fg);
+  background-color: var(--bg3);
+}
+
+.codetabs-tab.is-active {
+  color: var(--fg);
+  border-color: var(--bg4);
+  background-color: var(--bg3);
+  font-weight: 600;
+}
+
+.codetabs-panel pre {
+  margin-top: 0;
+}
+
+.codetabs-panel[hidden] {
+  display: none;
+}

@@ -364,6 +364,52 @@ gitGraph
     commit
 {{< /mermaid >}}
 
+## Code Card
+
+The `codecard` shortcode wraps a code block in a titled card with an optional
+`given` and `returns` line, for the kind of block a post refers back to by
+name. The inner content is markdown, so it holds a normal fenced code block.
+
+{{< codecard title="Days in a month" given="`year`, `month`"
+    returns="`28` to `31`" >}}
+
+```python
+def days_in_month(year, month):
+    if month == 2 and is_leap_year(year):
+        return 29
+    return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+```
+
+{{< /codecard >}}
+
+## Code Tabs
+
+The `codetabs` shortcode shows two or more variants of the same block behind
+tabs. Each tab starts with an HTML comment of the form `<!-- tab: Title -->`
+and its body is markdown. The first tab is open on load, and every tab body is
+in the page, so the content is searchable and works without JavaScript.
+
+{{< codetabs >}}
+<!-- tab: With a lookup table -->
+```python
+DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+def days_in_month(year, month):
+    return 29 if (month == 2 and is_leap_year(year)) else DAYS[month - 1]
+```
+<!-- tab: Without -->
+```python
+def days_in_month(year, month):
+    if month == 2 and is_leap_year(year):
+        return 29
+    return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+```
+
+{{< /codetabs >}}
+
+Line numbers come from Prism's `line-numbers` plugin, which the theme loads
+by default, so every fenced block on the site is numbered.
+
 ## Chart
 
 The `chart` shortcode renders an interactive

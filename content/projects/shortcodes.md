@@ -363,3 +363,145 @@ gitGraph
     commit
     commit
 {{< /mermaid >}}
+
+## Code Card
+
+The `codecard` shortcode wraps a code block in a titled card with an optional
+`given` and `returns` line, for the kind of block a post refers back to by
+name. The inner content is markdown, so it holds a normal fenced code block.
+
+{{< codecard title="Days in a month" given="`year`, `month`"
+    returns="`28` to `31`" >}}
+
+```python
+def days_in_month(year, month):
+    if month == 2 and is_leap_year(year):
+        return 29
+    return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+```
+
+{{< /codecard >}}
+
+## Code Tabs
+
+The `codetabs` shortcode shows two or more variants of the same block behind
+tabs. Each tab starts with an HTML comment of the form `<!-- tab: Title -->`
+and its body is markdown. The first tab is open on load, and every tab body is
+in the page, so the content is searchable and works without JavaScript.
+
+{{< codetabs >}}
+<!-- tab: With a lookup table -->
+```python
+DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+def days_in_month(year, month):
+    return 29 if (month == 2 and is_leap_year(year)) else DAYS[month - 1]
+```
+<!-- tab: Without -->
+```python
+def days_in_month(year, month):
+    if month == 2 and is_leap_year(year):
+        return 29
+    return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+```
+
+{{< /codetabs >}}
+
+Line numbers come from Prism's `line-numbers` plugin, which the theme loads
+by default, so every fenced block on the site is numbered.
+
+## Chart
+
+The `chart` shortcode renders an interactive
+[Chart.js](https://www.chartjs.org/) chart. The shortcode body is a Chart.js
+configuration object in its native `{ type, data, options }` format.
+
+Colors are not part of the payload: they are resolved from the catppuccin CSS
+custom properties of the active theme, and re-resolved when the theme changes.
+A color you set in the payload wins over the theme color when it is authored
+on a property the theme writes explicitly: dataset `borderColor` /
+`backgroundColor`, the legend label color
+(`options.plugins.legend.labels.color`), and per-scale `ticks.color`,
+`grid.color`, and `title.color`. The chart-wide `options.color` is honored
+for chart-wide text but does not cascade into the legend labels or scale
+elements, which are themed per-property.
+
+### Bar chart
+
+```markdown
+{{</* chart */>}}
+{
+  "type": "bar",
+  "data": {
+    "labels": ["Alpha", "Beta", "Gamma", "Delta"],
+    "datasets": [
+      { "label": "Series A", "data": [12, 19, 3, 5] },
+      { "label": "Series B", "data": [2, 8, 15, 11] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": {
+      "y": { "beginAtZero": true, "title": { "display": true, "text": "Count" } }
+    }
+  }
+}
+{{</* /chart */>}}
+```
+
+{{< chart >}}
+{
+  "type": "bar",
+  "data": {
+    "labels": ["Alpha", "Beta", "Gamma", "Delta"],
+    "datasets": [
+      { "label": "Series A", "data": [12, 19, 3, 5] },
+      { "label": "Series B", "data": [2, 8, 15, 11] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": {
+      "y": { "beginAtZero": true, "title": { "display": true, "text": "Count" } }
+    }
+  }
+}
+{{< /chart >}}
+
+### Line chart
+
+```markdown
+{{</* chart */>}}
+{
+  "type": "line",
+  "data": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "datasets": [
+      { "label": "Uptime %", "data": [99.2, 99.8, 97.4, 99.9, 99.5, 100] },
+      { "label": "Latency ms", "data": [180, 165, 240, 150, 172, 141] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": { "y": { "beginAtZero": true } }
+  }
+}
+{{</* /chart */>}}
+```
+
+{{< chart >}}
+{
+  "type": "line",
+  "data": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "datasets": [
+      { "label": "Uptime %", "data": [99.2, 99.8, 97.4, 99.9, 99.5, 100] },
+      { "label": "Latency ms", "data": [180, 165, 240, 150, 172, 141] }
+    ]
+  },
+  "options": {
+    "responsive": true,
+    "scales": { "y": { "beginAtZero": true } }
+  }
+}
+{{< /chart >}}
