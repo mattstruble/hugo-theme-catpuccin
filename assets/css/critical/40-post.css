@@ -93,6 +93,18 @@
   position: relative;
 }
 
+/* normalize.css sets sub,sup { position: relative }, which would make the
+   ~10px marker the containing block for the absolutely-positioned note:
+   its max-width: 100% would collapse to the marker's width, and left: 50%
+   would anchor the popover at the marker instead of the column (running
+   off-screen at edge markers). Go back to static so the note positions
+   against .post-content, and restore the raised marker that normalize's
+   relative positioning was compensating for. */
+.sidenote-marker {
+  position: static;
+  vertical-align: super;
+}
+
 .sidenote-marker a {
   color: var(--blue);
   font-size: 0.75rem;
