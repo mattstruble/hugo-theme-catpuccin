@@ -116,7 +116,14 @@
   text-decoration: none;
 }
 
-.sidenote-marker a:hover {
+/* Hovering either half of the pair raises both to the main content color:
+   the note span lives inside the marker sup, so :hover on the sup covers
+   hovering the gutter note too. */
+.sidenote-marker:hover a {
+  color: var(--fg);
+}
+
+.sidenote-marker:hover .sidenote {
   color: var(--fg);
 }
 
@@ -129,7 +136,7 @@
   border-radius: 6px;
   box-shadow: 0 0.25rem 0.75rem var(--bg1);
   /* Dimmer than the prose: the margin should not compete with the text. */
-  color: var(--fg3);
+  color: var(--gray3);
   display: none;
   font-size: 0.85rem;
   left: 50%;
@@ -217,8 +224,12 @@
   padding-left: 0;
 }
 
-/* Hovering the gutter note (or its marker) raises the note to the main
-   content color, matching the webtrotion margin-note behavior. */
+/* The gutter memo starts with the same bracketed label as the in-text
+   marker. */
+.sidenote .sidenote-label {
+  margin-right: 0.5rem;
+}
+
 .sidenote:hover,
 .sidenote:hover .sidenote-label {
   color: var(--fg);

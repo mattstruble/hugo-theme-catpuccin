@@ -1,4 +1,4 @@
-{{/* Auto-lettered margin note. Markers are lettered (a, b, c…) — numbers
+{{/* Auto-lettered margin note (the `footnote` shortcode). Markers are lettered (a, b, c…) — numbers
      are reserved for references and citations. Three displays:
      - >=1600px: the note positions absolutely into the right margin track
        (anchored against .post-content, vertically at its marker's line).
@@ -30,7 +30,7 @@
     class="sidenote"
     id="sidenote-{{ $n }}"
     role="doc-endnote"
-    >{{ $note | safeHTML }} <a
+    ><span class="sidenote-label"><span aria-hidden="true">[</span>{{ $label }}<span aria-hidden="true">]</span></span>{{ $note | safeHTML }} <a
       aria-label="Back to text"
       class="sidenote-back"
       href="#sidenote-ref-{{ $n }}"

@@ -13,6 +13,13 @@ categories :
 
 series:
   - "Themes Guide"
+references:
+  - key: "tufte"
+    text: "Edward Tufte, *Envisioning Information*. The margin-note layout this theme borrows from."
+  - key: "webtrotion"
+    text: "[Webtrotion](https://nerdymomocat.github.io/posts/webtrotion-20-footnotes-citations-and-json5-config/), whose footnote and citation behavior these shortcodes follow."
+  - key: "unused"
+    text: "A reference never cited in the text — it gets no number and shows nowhere."
 ---
 
 ## Admonition
@@ -508,7 +515,7 @@ elements, which are themed per-property.
 
 ## Margin notes
 
-The `sidenote` shortcode places an auto-lettered note (a, b, c…) in the right
+The `footnote` shortcode places an auto-lettered note (a, b, c…) in the right
 margin on wide screens (≥1600px); on narrower ones the marker shows a popover
 on hover or keyboard focus, and clicking or tapping it jumps to the note's
 entry in the **Footnotes** section at the end of the page. The popover opens
@@ -516,9 +523,22 @@ at the marker and stays clamped inside the column. Backlinks run both ways;
 numbers are reserved for references and citations. Resize the
 window to watch the note move between the margin and the popover.
 
-The render takes the cats' photos as input{{< sidenote >}}not just text — the
-reference photos condition the whole pipeline{{< /sidenote >}}, and it can't
-co-tenant with interactive serving{{< sidenote >}}it peaks at 16.8 GiB of a
-24 GiB card{{< /sidenote >}}, so the card has to be handed over. Notes support
+The render takes the cats' photos as input{{< footnote >}}not just text — the
+reference photos condition the whole pipeline{{< /footnote >}}, and it can't
+co-tenant with interactive serving{{< footnote >}}it peaks at 16.8 GiB of a
+24 GiB card{{< /footnote >}}, so the card has to be handed over. Notes support
 **markdown** — links like [this one](https://gohugo.io), `inline code`, and
 backlinks (↩) home. Keep each note to one paragraph.
+
+## References
+
+The `ref` shortcode cites entries from the page's `references:` front-matter
+list, numbered by list order: the same key always gets the same number, the
+first use puts the reference in the right margin, and repeat uses render
+just the number, linking to the References section below. Numbers are
+reserved for references — letters are for footnotes.
+
+First use puts Tufte in the margin{{< ref "tufte" >}}, and a repeat is
+just the number{{< ref "tufte" >}}. Two citations in one line
+concatenate{{< ref "webtrotion" >}}{{< ref "tufte" >}}, and each
+reference stacks in the margin only once.
