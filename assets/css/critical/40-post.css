@@ -107,14 +107,17 @@
   vertical-align: super;
 }
 
+/* Footnote labels are peach — deliberately not the link blue: they are
+   markers, not navigation, and a colorblind reader gets the bracket shape
+   cue instead of a second blue element. */
 .sidenote-marker a {
-  color: var(--blue);
+  color: var(--peach);
   font-size: 0.75rem;
   text-decoration: none;
 }
 
 .sidenote-marker a:hover {
-  color: var(--lavender);
+  color: var(--fg);
 }
 
 .sidenote {
@@ -125,7 +128,8 @@
   border: 1px solid var(--bg4);
   border-radius: 6px;
   box-shadow: 0 0.25rem 0.75rem var(--bg1);
-  color: var(--fg1);
+  /* Dimmer than the prose: the margin should not compete with the text. */
+  color: var(--fg3);
   display: none;
   font-size: 0.85rem;
   left: 50%;
@@ -213,8 +217,15 @@
   padding-left: 0;
 }
 
+/* Hovering the gutter note (or its marker) raises the note to the main
+   content color, matching the webtrotion margin-note behavior. */
+.sidenote:hover,
+.sidenote:hover .sidenote-label {
+  color: var(--fg);
+}
+
 .sidenote-label {
-  color: var(--blue);
+  color: var(--peach);
   font-weight: 600;
   margin-right: 0.5rem;
 }
