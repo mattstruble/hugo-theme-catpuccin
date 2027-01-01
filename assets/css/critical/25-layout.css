@@ -4,7 +4,12 @@
     "header"
     "main"
     "footer";
-  grid-template-rows: auto 1fr auto;
+  /* The header is position:fixed (30-header.css) and out of grid flow, so
+     the row must reserve its height explicitly -- otherwise the home page,
+     whose template has no <main>, puts the profile at y=0 under it. The
+     var is measured by assets/js/header-hide.js; 3.5rem is the no-JS
+     fallback. */
+  grid-template-rows: var(--header-h, 3.5rem) 1fr auto;
   height: 100vh;
 }
 
@@ -13,15 +18,11 @@
    for sidenote floats (see 40-post.css — keep the 20rem in sync with the
    sidenote width and its negative margin). The fixed rail track also removes
    the old 992-1035px band where the fr sidebar track collapsed near zero. */
-/* The header is position:fixed (30-header.css) and out of grid flow, so the
-   spacer below it: --header-h defaults to the no-JS estimate and is set to
-   the measured height by assets/js/header-hide.js. */
 main {
   align-items: start;
   column-gap: 2rem;
   display: grid;
   grid-area: main;
-  margin-top: calc(var(--header-h, 3.5rem) + 0.5em);
   grid-template-areas: "content";
   grid-template-columns: minmax(0, 62.5rem);
   justify-content: center;
@@ -58,6 +59,9 @@ footer {
 .profile {
   grid-area: main;
   margin: auto;
+  /* Clears the fixed header when the content outgrows the row and can no
+     longer center. */
+  padding-top: 1rem;
   width: 50%;
 }
 
