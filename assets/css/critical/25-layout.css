@@ -70,11 +70,11 @@ footer {
   flex-direction: column;
   grid-area: rail;
   margin-top: 3rem;
-  /* A long TOC must stay reachable on short viewports; the top offset
-     clears the fixed header. The segments scroll individually (35-sidebar.css):
-     the bio never scrolls away, only the toc box does. */
+  /* The rail is a pinned box whose whole content (bio, toc, tags) scrolls
+     internally as one unit — independent of the page scroll. The top
+     offset clears the fixed header. */
   max-height: calc(100vh - var(--header-h, 3.5rem) - 4rem);
-  overflow: hidden;
+  overflow-y: auto;
   position: sticky;
   top: calc(var(--header-h, 3.5rem) + 2rem);
 
