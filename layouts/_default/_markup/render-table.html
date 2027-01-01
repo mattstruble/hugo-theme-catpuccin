@@ -2,7 +2,11 @@
       The reset of the template is the same as the default render-table.html
       See https://gohugo.io/render-hooks/tables/
       https://github.com/HEIGE-PCloud/DoIt/blob/main/layouts/_default/_markup/render-table.html
-*/}}
+
+      An all-empty header row (| | |) is skipped: goldmark still produces a
+      THead for it, and empty <th> cells render as a blank padded row. */}}
+{{- $hasHeader := false -}}
+{{- range .THead }}{{- range . }}{{- if trim .Text }}{{- $hasHeader = true }}{{- end }}{{- end }}{{- end -}}
 <div class="table-wrapper">
   <table
     {{- range $k, $v := .Attributes }}
@@ -10,6 +14,7 @@
         {{- printf " %s=%q" $k $v | safeHTMLAttr }}
       {{- end }}
     {{- end }}>
+    {{- if $hasHeader }}
     <thead>
       {{- range .THead }}
         <tr>
@@ -21,6 +26,7 @@
         </tr>
       {{- end }}
     </thead>
+    {{- end }}
     <tbody>
       {{- range .TBody }}
         <tr>
