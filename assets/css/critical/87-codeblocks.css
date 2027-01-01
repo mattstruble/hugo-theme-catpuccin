@@ -1,5 +1,9 @@
-/* Code card: a titled code block with an optional Given / Return line */
+/* Code card: a titled code block with an optional Given / Return line.
+   display:block defeats the base figure{display:inline-block} rule: without it
+   the card shrink-to-fits to the pre's longest line (white-space:pre
+   min-content) and overflows the prose column. */
 .codecard {
+  display: block;
   margin: 1.5rem 0;
   border: 1px solid var(--bg4);
   border-radius: 6px;
