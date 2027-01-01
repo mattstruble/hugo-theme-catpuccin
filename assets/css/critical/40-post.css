@@ -109,8 +109,10 @@
 
 /* Footnote labels are peach — deliberately not the link blue: they are
    markers, not navigation, and a colorblind reader gets the bracket shape
-   cue instead of a second blue element. */
-.sidenote-marker a {
+   cue instead of a second blue element. Scoped to .post-content so the
+   rule ties with .post-content a (0,2,0) and wins on cascade order — a
+   bare .sidenote-marker a loses to the prose link rule and renders blue. */
+.post-content .sidenote-marker a {
   color: var(--peach);
   font-size: 0.75rem;
   text-decoration: none;
@@ -119,11 +121,11 @@
 /* Hovering either half of the pair raises both to the main content color:
    the note span lives inside the marker sup, so :hover on the sup covers
    hovering the gutter note too. */
-.sidenote-marker:hover a {
+.post-content .sidenote-marker:hover a {
   color: var(--fg);
 }
 
-.sidenote-marker:hover .sidenote {
+.post-content .sidenote-marker:hover .sidenote {
   color: var(--fg);
 }
 
