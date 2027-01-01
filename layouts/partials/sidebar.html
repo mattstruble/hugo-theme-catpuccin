@@ -1,4 +1,15 @@
 <div class="sidebar">
+  {{ $cv := index hugo.Data.json_resume $.Site.Language.Lang }}
+  {{ if $cv.basics }}
+    <aside class="bio">
+      {{ partial "json-resume/basics.html" . }}
+
+      {{ if $.Site.Params.tagCloud.enable }}
+        <hr />
+      {{ end }}
+    </aside>
+  {{ end }}
+
   {{ if or .Params.toc .Site.Params.toc }}
     {{ with .TableOfContents }}
       <aside class="toc">
@@ -9,17 +20,6 @@
       </aside>
       <hr />
     {{ end }}
-  {{ end }}
-
-  {{ $cv := index hugo.Data.json_resume $.Site.Language.Lang }}
-  {{ if $cv.basics }}
-    <aside class="bio">
-      {{ partial "json-resume/basics.html" . }}
-
-      {{ if $.Site.Params.tagCloud.enable }}
-        <hr />
-      {{ end }}
-    </aside>
   {{ end }}
 
   {{ if $.Site.Params.tagCloud.enable }}
