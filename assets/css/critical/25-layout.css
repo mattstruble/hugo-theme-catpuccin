@@ -8,16 +8,34 @@
   height: 100vh;
 }
 
+@media print {
+  .layout {
+    height: auto;
+  }
+
+  main {
+    overflow: visible;
+  }
+}
+
 /* Mobile-first ladder: single centered column; at --lg the 15rem rail
    (sticky TOC/bio/tags) joins; at --huge the 20rem margin track is reserved
    for sidenote floats (see 40-post.css — keep the 20rem in sync with the
    sidenote width and its negative margin). The fixed rail track also removes
    the old 992-1035px band where the fr sidebar track collapsed near zero. */
+/* The app shell: main is the scroll container, so the header (nav, search,
+   theme toggle) and footer stay on screen at any scroll depth instead of
+   requiring a trip back to the top of the page. min-height: 0 lets the
+   1fr grid row shrink so the overflow lands here; the sticky rail sticks
+   against this scrollport, and anchor jumps scroll it. */
 main {
   align-items: start;
   column-gap: 2rem;
   display: grid;
   grid-area: main;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   grid-template-areas: "content";
   grid-template-columns: minmax(0, 62.5rem);
   justify-content: center;

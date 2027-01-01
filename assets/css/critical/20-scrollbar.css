@@ -1,3 +1,17 @@
+main::-webkit-scrollbar {
+  width: 0.5rem;
+  scrollbar-width: auto;
+}
+
+main::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+
+main::-webkit-scrollbar-thumb {
+  background: var(--bg4);
+  border-radius: 0.2rem;
+}
+
 pre::-webkit-scrollbar {
   height: 0.5rem;
   scrollbar-width: auto;
