@@ -37,7 +37,6 @@
 
 .post-content {
   margin: 1.3rem 0;
-  max-width: 46rem;
   font-size: 1rem;
   font-weight: 400;
   text-align: left;
@@ -60,7 +59,7 @@
 
 @media (--md) {
   .post-content .inline {
-    width: var(--inline-width, 45%);
+    width: var(--inline-width, 33%);
   }
 
   .post-content .inline-right {
