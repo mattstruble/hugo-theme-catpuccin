@@ -3,10 +3,13 @@
       See https://gohugo.io/render-hooks/tables/
       https://github.com/HEIGE-PCloud/DoIt/blob/main/layouts/_default/_markup/render-table.html
 
-      An all-empty header row (| | |) is skipped: goldmark still produces a
-      THead for it, and empty <th> cells render as a blank padded row. */}}
+      A header row whose cells are empty or contain only invisible whitespace
+      (ASCII or U+00A0/U+200B/U+3000/U+FEFF) is skipped: goldmark still
+      produces a THead for it, and blank <th> cells render as a padded row.
+      The check reads .Text, which Hugo renders as cell HTML, so markup-only
+      headers (images, links) always count as content. */}}
 {{- $hasHeader := false -}}
-{{- range .THead }}{{- range . }}{{- if trim .Text " \t\n" }}{{- $hasHeader = true }}{{- end }}{{- end }}{{- end -}}
+{{- range .THead }}{{- range . }}{{- if trim .Text " \t\n\u00a0\u200b\u3000\ufeff" }}{{- $hasHeader = true }}{{- end }}{{- end }}{{- end -}}
 <div class="table-wrapper">
   <table
     {{- range $k, $v := .Attributes }}
