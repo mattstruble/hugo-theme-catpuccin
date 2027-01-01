@@ -166,17 +166,26 @@
 }
 
 @media (--huge) {
+  /* Float instead of absolute so collision handling is free: clear:right
+     stacks later notes below earlier ones instead of overlapping them. The
+     float's containing block is the paragraph, and the negative right
+     margin lands it in the 20rem margin track (kept in sync with
+     25-layout.css) plus the 2rem column gap. */
   .post-content .sidenote {
     border: none;
     border-left: 2px solid var(--bg4);
     border-radius: 0;
     box-shadow: none;
+    clear: right;
     display: block;
+    float: right;
     left: auto;
-    margin-top: 0.25rem;
+    margin: 0.25rem -22rem 1rem 0;
     max-width: 20rem;
     padding: 0 0 0 0.75rem;
-    right: -22rem;
+    position: static;
+    right: auto;
+    top: auto;
     transform: none;
     width: 20rem;
 
