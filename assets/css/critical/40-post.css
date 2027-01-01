@@ -80,14 +80,15 @@
 }
 
 /* Sidenote (sidenote shortcode): auto-numbered note with three displays —
-   in the right margin at --huge, a hover/focus/tap popover below that, and
-   always collated in the bottom Notes section (sidenote-section partial).
-   The note is absolutely positioned against .post-content (position:
-   relative): its auto top keeps it on the marker's line, and right: -22rem
-   lands it in the 20rem margin track plus the 2rem column gap (keep in sync
-   with 25-layout.css). The popover centers on the column rather than the
-   marker, which keeps it inside the viewport at every width without JS edge
-   handling. */
+   in the right margin at --huge, a hover/focus popover below that, and
+   always collated in the bottom Footnotes section (sidenote-section
+   partial). The note is absolutely positioned against .post-content
+   (position: relative): its auto top keeps it on the marker's line, and
+   right: -22rem lands it in the 20rem margin track plus the 2rem column
+   gap (keep in sync with 25-layout.css). The popover is centered on the
+   column and capped at min(18rem, 100%) — never wider than the column,
+   so it cannot reach the viewport edges at any width — and overflow-wrap
+   contains long tokens (URLs) inside the box in both modes. */
 .post-content {
   position: relative;
 }
@@ -113,7 +114,8 @@
   left: 50%;
   line-height: 1.4;
   margin-top: 1.2rem;
-  max-width: min(18rem, calc(100vw - 2.5rem));
+  max-width: min(18rem, 100%);
+  overflow-wrap: break-word;
   padding: 0.5rem 0.75rem;
   position: absolute;
   text-align: left;
