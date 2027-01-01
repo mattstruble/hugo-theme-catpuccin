@@ -123,9 +123,11 @@
   z-index: 10;
 }
 
+/* Hover and keyboard focus only — no :target: a persisted URL hash would
+   reopen the popover stuck after reload, with no way to close it. Markers
+   link to the bottom Footnotes section instead (see the shortcode). */
 .sidenote-marker:hover .sidenote,
-.sidenote-marker:focus-within .sidenote,
-.sidenote:target {
+.sidenote-marker:focus-within .sidenote {
   display: block;
 }
 
@@ -165,6 +167,14 @@
 
 .sidenote-section ol {
   font-size: 0.9rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.sidenote-label {
+  color: var(--blue);
+  font-weight: 600;
+  margin-right: 0.5rem;
 }
 
 .sidenote-section li {

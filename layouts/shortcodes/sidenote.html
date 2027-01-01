@@ -1,24 +1,29 @@
-{{/* Auto-numbered margin note, three display modes:
+{{/* Auto-numbered margin note. Markers are lettered (a, b, c…) — numbers
+     are reserved for references and citations. Three displays:
      - >=1600px: the note positions absolutely into the right margin track
        (anchored against .post-content, vertically at its marker's line).
-     - below: a hover/focus/tap popover anchored to the marker.
-     - always: every note is also collated into the bottom Notes section
+     - below: a popover on hover or keyboard focus. Clicking/tapping the
+       marker jumps to its entry in the bottom Footnotes section; there is
+       deliberately no :target popover — a persisted URL hash would reopen
+       it stuck after reload, with no way to close it.
+     - always: every note is collated in the bottom Footnotes section
        (sidenote-section partial) with backlinks.
-     The note lives INSIDE the marker element so the popover can anchor to
-     it. Keep each note to one paragraph — the span cannot hold block-level
-     markdown, so paragraph wrappers are stripped from the rendered inner
-     content. */}}
+     The note lives INSIDE the marker element so the hover popover can
+     anchor to it. Keep each note to one paragraph — the span cannot hold
+     block-level markdown, so paragraph wrappers are stripped from the
+     rendered inner content. */}}
 {{- $count := .Page.Store.Get "sidenoteCount" | default 0 -}}
 {{- $n := add $count 1 -}}
 {{- .Page.Store.Set "sidenoteCount" $n -}}
+{{- $label := cond (le $n 26) (printf "%c" (add 96 $n)) (string $n) -}}
 {{- $note := .Inner | markdownify | replaceRE "<p>" "" | replaceRE "</p>" "" -}}
 {{- $list := .Page.Store.Get "sidenoteList" | default slice -}}
-{{- .Page.Store.Set "sidenoteList" ($list | append (dict "n" $n "note" ($note | safeHTML))) -}}
+{{- .Page.Store.Set "sidenoteList" ($list | append (dict "n" $n "label" $label "note" ($note | safeHTML))) -}}
 <sup class="sidenote-marker" id="sidenote-ref-{{ $n }}"><a
   aria-describedby="sidenote-{{ $n }}"
-  href="#sidenote-{{ $n }}"
+  href="#sidenote-entry-{{ $n }}"
   role="doc-noteref"
-  >{{ $n }}</a
+  >{{ $label }}</a
   ><span
     class="sidenote"
     id="sidenote-{{ $n }}"

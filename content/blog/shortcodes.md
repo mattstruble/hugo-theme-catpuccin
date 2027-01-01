@@ -508,11 +508,12 @@ elements, which are themed per-property.
 
 ## Margin notes
 
-The `sidenote` shortcode places an auto-numbered note in the right margin on
-wide screens (≥1600px); on narrower ones the marker shows a popover on hover
-or tap. Every note is also collated in a Notes section at the end of the
-page, with backlinks both ways. Resize the window to watch the note move
-between the margin and the popover.
+The `sidenote` shortcode places an auto-lettered note (a, b, c…) in the right
+margin on wide screens (≥1600px); on narrower ones the marker shows a popover
+on hover or keyboard focus, and clicking or tapping it jumps to the note's
+entry in the **Footnotes** section at the end of the page, with backlinks
+both ways. Numbers are reserved for references and citations. Resize the
+window to watch the note move between the margin and the popover.
 
 The render takes the cats' photos as input{{< sidenote >}}not just text — the
 reference photos condition the whole pipeline{{< /sidenote >}}, and it can't

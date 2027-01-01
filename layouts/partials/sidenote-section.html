@@ -1,14 +1,15 @@
-{{/* Collated notes section, rendered after .Content in single.html. Reads
-     the sidenoteList the sidenote shortcode accumulated in the page store;
-     renders nothing on pages without notes. */}}
+{{/* Collated footnotes section, rendered after .Content in single.html.
+     Reads the sidenoteList the sidenote shortcode accumulated in the page
+     store; renders nothing on pages without footnotes. Entries carry the
+     letter labels (a, b, c…) that match the in-text markers. */}}
 {{- $list := .Page.Store.Get "sidenoteList" | default slice -}}
 {{- if $list }}
 <section class="sidenote-section">
-  <h2>Notes</h2>
+  <h2>Footnotes</h2>
   <ol>
     {{- range $list }}
-    <li id="sidenote-entry-{{ .n }}">
-      {{ .note }}
+    <li class="sidenote-entry" id="sidenote-entry-{{ .n }}">
+      <span class="sidenote-label">{{ .label }}</span>{{ .note }}
       <a
         aria-label="Back to the text this note annotates"
         class="sidenote-back"
