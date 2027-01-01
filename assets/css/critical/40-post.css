@@ -37,10 +37,42 @@
 
 .post-content {
   margin: 1.3rem 0;
+  max-width: 46rem;
   font-size: 1rem;
   font-weight: 400;
   text-align: left;
   font-family: var(--font-sans-serif);
+}
+
+/* Inline mode: chart/codecard/mermaid shortcodes take an `inline` flag and an
+   optional `side` (default right) to float beside the prose. Full-width block
+   below --md. The explicit percentage width on the float gives Chart.js a
+   stable container to measure against.
+   ponytail: floats only — two side-by-side inlines or shaped wrapping would need grid/shape-outside; no post has needed either yet. */
+.post-content .inline {
+  width: 100%;
+}
+
+@media (--md) {
+  .post-content .inline {
+    width: var(--inline-width, 45%);
+  }
+
+  .post-content .inline-right {
+    float: right;
+    margin: 0.25rem 0 1rem 1.5rem;
+  }
+
+  .post-content .inline-left {
+    float: left;
+    margin: 0.25rem 1.5rem 1rem 0;
+  }
+}
+
+.post-content::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 
 .post-content__read-more {
