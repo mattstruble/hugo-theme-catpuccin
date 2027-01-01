@@ -40,7 +40,9 @@ module.exports = () => ({
               let els = JSON.parse(content).htmlElements;
               return els.tags.concat(els.classes, els.ids);
             },
-            safelist: ["data-theme"],
+            // can-scroll-* are toggled at runtime by assets/js/scroll-fade.js,
+            // so they never appear in hugo_stats.json.
+            safelist: ["data-theme", "can-scroll-left", "can-scroll-right"],
           }),
         ]
       : []),

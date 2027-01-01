@@ -215,6 +215,28 @@ pre {
   }
 }
 
+/* Scroll affordance: a soft colored edge shadow while content remains in
+   that direction. Inset box-shadows stay pinned to the element box while the
+   content scrolls beneath them; assets/js/scroll-fade.js toggles the classes
+   on horizontal scrollers (classes are purgecss-safelisted). */
+:is(pre, .table-wrapper) {
+  --scroll-fade: color-mix(in srgb, var(--blue) 40%, transparent);
+}
+
+:is(pre, .table-wrapper).can-scroll-right {
+  box-shadow: inset -1.5rem 0 1.5rem -1.5rem var(--scroll-fade);
+}
+
+:is(pre, .table-wrapper).can-scroll-left {
+  box-shadow: inset 1.5rem 0 1.5rem -1.5rem var(--scroll-fade);
+}
+
+:is(pre, .table-wrapper).can-scroll-left.can-scroll-right {
+  box-shadow:
+    inset 1.5rem 0 1.5rem -1.5rem var(--scroll-fade),
+    inset -1.5rem 0 1.5rem -1.5rem var(--scroll-fade);
+}
+
 blockquote,
 blockquote.twitter-tweet {
   border-left: var(--lavender) 5px solid;

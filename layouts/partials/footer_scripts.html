@@ -4,7 +4,8 @@
 {{ end }}
 
 {{ $prism := resources.Get "js/prism.js" | resources.ExecuteAsTemplate "js/prism.js" . }}
-{{ $bundle := slice $prism | resources.Concat "js/main.js" | js.Build $jsBuildOptions }}
+{{ $scrollFade := resources.Get "js/scroll-fade.js" }}
+{{ $bundle := slice $prism $scrollFade | resources.Concat "js/main.js" | js.Build $jsBuildOptions }}
 {{ $flexsearch := resources.Get "js/flexsearch.js" | resources.ExecuteAsTemplate "js/flexsearch.js" . | js.Build $jsBuildOptions }}
 {{ $mermaid := resources.Get "js/mermaid.js" | resources.ExecuteAsTemplate "js/mermaid.js" . | js.Build $jsBuildOptions }}
 {{ $charts := resources.Get "js/charts.js" | js.Build $jsBuildOptions }}
