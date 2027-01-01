@@ -6,7 +6,7 @@
       An all-empty header row (| | |) is skipped: goldmark still produces a
       THead for it, and empty <th> cells render as a blank padded row. */}}
 {{- $hasHeader := false -}}
-{{- range .THead }}{{- range . }}{{- if trim .Text }}{{- $hasHeader = true }}{{- end }}{{- end }}{{- end -}}
+{{- range .THead }}{{- range . }}{{- if trim .Text " \t\n" }}{{- $hasHeader = true }}{{- end }}{{- end }}{{- end -}}
 <div class="table-wrapper">
   <table
     {{- range $k, $v := .Attributes }}
