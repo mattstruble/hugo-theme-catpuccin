@@ -511,8 +511,9 @@ elements, which are themed per-property.
 The `sidenote` shortcode places an auto-lettered note (a, b, c…) in the right
 margin on wide screens (≥1600px); on narrower ones the marker shows a popover
 on hover or keyboard focus, and clicking or tapping it jumps to the note's
-entry in the **Footnotes** section at the end of the page, with backlinks
-both ways. Numbers are reserved for references and citations. Resize the
+entry in the **Footnotes** section at the end of the page. The popover opens
+at the marker and stays clamped inside the column. Backlinks run both ways;
+numbers are reserved for references and citations. Resize the
 window to watch the note move between the margin and the popover.
 
 The render takes the cats' photos as input{{< sidenote >}}not just text — the

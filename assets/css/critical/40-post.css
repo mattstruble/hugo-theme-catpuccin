@@ -88,7 +88,9 @@
    gap (keep in sync with 25-layout.css). The popover is centered on the
    column and capped at min(18rem, 100%) — never wider than the column,
    so it cannot reach the viewport edges at any width — and overflow-wrap
-   contains long tokens (URLs) inside the box in both modes. */
+   contains long tokens (URLs) inside the box in both modes. The column
+   centering is the no-JS fallback: assets/js/sidenote.js re-anchors the
+   open card at its marker, clamped to the column, on hover/focus. */
 .post-content {
   position: relative;
 }
