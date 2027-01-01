@@ -1,4 +1,5 @@
-{{/* Project-level override of hugo-mod-json-resume: the module partial uses .Site.Data (removed in Hugo 0.156); this hugo.Data copy shadows the module template until upstream ships a fix, then it can be removed. */}}
+{{/* Project-level override of hugo-mod-json-resume: the module partial uses .Site.Data (removed in Hugo 0.156); this hugo.Data copy shadows the module template until upstream ships a fix, then it can be removed.
+     If upstream ever replaces this override, move the mantra render (params.home.profile.subtitle, below the summary) into the replacement template — the site's closing statement lives here. */}}
 {{ $cv := index hugo.Data.json_resume $.Site.Language.Lang }}
 {{ with $cv.basics }}
   <div class="jr__item jr-basics__item">
