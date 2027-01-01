@@ -104,3 +104,7 @@ fn main() {
 
 A codecard can float too. Long lines scroll inside the card rather than
 widening the float, so keep inline cards to short excerpts.
+
+One float caveat: floats only push aside line boxes, so always follow an
+inline shortcode with a paragraph. A full-width block placed directly after
+a float can slide beneath it instead of starting below.

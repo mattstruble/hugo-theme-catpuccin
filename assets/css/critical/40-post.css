@@ -47,9 +47,14 @@
 /* Inline mode: chart/codecard/mermaid shortcodes take an `inline` flag and an
    optional `side` (default right) to float beside the prose. Full-width block
    below --md. The explicit percentage width on the float gives Chart.js a
-   stable container to measure against.
-   ponytail: floats only — two side-by-side inlines or shaped wrapping would need grid/shape-outside; no post has needed either yet. */
+   stable container to measure against. display:block defeats the base
+   figure{display:inline-block} rule so the collapsed (mobile) state is a true
+   block, not a baselined inline-block.
+   ponytail: floats only — adjacent inline floats do fit side-by-side on one
+   line automatically, but shaped wrapping or true column layouts would need
+   shape-outside/grid; no post has needed either yet. */
 .post-content .inline {
+  display: block;
   width: 100%;
 }
 
