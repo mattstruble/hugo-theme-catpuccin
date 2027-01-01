@@ -79,11 +79,19 @@
   clear: both;
 }
 
-/* Sidenote (sidenote shortcode): auto-numbered note rendered as a small
-   block at its marker position; at --huge it floats into the 20rem margin
-   track reserved by the main grid. The negative right margin pulls the float
-   out of the content column: margin track (20rem, kept in sync with
-   25-layout.css) plus the column gap (2rem). */
+/* Sidenote (sidenote shortcode): auto-numbered note with three displays —
+   in the right margin at --huge, a hover/focus/tap popover below that, and
+   always collated in the bottom Notes section (sidenote-section partial).
+   The note is absolutely positioned against .post-content (position:
+   relative): its auto top keeps it on the marker's line, and right: -22rem
+   lands it in the 20rem margin track plus the 2rem column gap (keep in sync
+   with 25-layout.css). The popover centers on the column rather than the
+   marker, which keeps it inside the viewport at every width without JS edge
+   handling. */
+.post-content {
+  position: relative;
+}
+
 .sidenote-marker a {
   color: var(--blue);
   font-size: 0.75rem;
@@ -95,12 +103,30 @@
 }
 
 .sidenote {
-  border-left: 2px solid var(--bg4);
-  color: var(--fg2);
-  display: block;
+  background-color: var(--bg0);
+  border: 1px solid var(--bg4);
+  border-radius: 6px;
+  box-shadow: 0 0.25rem 0.75rem var(--bg1);
+  color: var(--fg1);
+  display: none;
   font-size: 0.85rem;
-  margin: 0.5rem 0;
-  padding-left: 0.75rem;
+  left: 50%;
+  line-height: 1.4;
+  margin-top: 1.2rem;
+  max-width: min(18rem, calc(100vw - 2.5rem));
+  padding: 0.5rem 0.75rem;
+  position: absolute;
+  text-align: left;
+  top: auto;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 10;
+}
+
+.sidenote-marker:hover .sidenote,
+.sidenote-marker:focus-within .sidenote,
+.sidenote:target {
+  display: block;
 }
 
 .sidenote-back {
@@ -110,13 +136,39 @@
 
 @media (--huge) {
   .post-content .sidenote {
-    border-left: none;
-    float: right;
-    clear: right;
-    margin: 0.25rem -22rem 1rem 0;
-    padding-left: 0;
+    border: none;
+    border-left: 2px solid var(--bg4);
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+    left: auto;
+    margin-top: 0.25rem;
+    max-width: 20rem;
+    padding: 0 0 0 0.75rem;
+    right: -22rem;
+    transform: none;
     width: 20rem;
   }
+}
+
+/* Collated notes section (sidenote-section partial), rendered after the
+   article content on pages that use sidenotes. */
+.sidenote-section {
+  border-top: 1px solid var(--bg4);
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+}
+
+.sidenote-section h2 {
+  font-size: 1.4rem;
+}
+
+.sidenote-section ol {
+  font-size: 0.9rem;
+}
+
+.sidenote-section li {
+  margin: 0.5rem 0;
 }
 
 .post-content__read-more {

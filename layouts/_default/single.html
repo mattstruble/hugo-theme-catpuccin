@@ -9,6 +9,7 @@
 
     <div class="post-content">
       {{ .Content }}
+      {{ partial "sidenote-section.html" . }}
     </div>
 
     {{ if .Params.SocialShare }}

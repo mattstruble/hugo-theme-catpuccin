@@ -1,19 +1,33 @@
-{{/* Auto-numbered margin note: a sup marker at the call site and the note
-     text in the right margin column at --huge (a small block at the marker
-     position below that). Keep each note to one paragraph — the span wrapper
-     cannot hold block-level markdown, so paragraph wrappers are stripped
-     from the rendered inner content. */}}
+{{/* Auto-numbered margin note, three display modes:
+     - >=1600px: the note positions absolutely into the right margin track
+       (anchored against .post-content, vertically at its marker's line).
+     - below: a hover/focus/tap popover anchored to the marker.
+     - always: every note is also collated into the bottom Notes section
+       (sidenote-section partial) with backlinks.
+     The note lives INSIDE the marker element so the popover can anchor to
+     it. Keep each note to one paragraph — the span cannot hold block-level
+     markdown, so paragraph wrappers are stripped from the rendered inner
+     content. */}}
 {{- $count := .Page.Store.Get "sidenoteCount" | default 0 -}}
 {{- $n := add $count 1 -}}
 {{- .Page.Store.Set "sidenoteCount" $n -}}
 {{- $note := .Inner | markdownify | replaceRE "<p>" "" | replaceRE "</p>" "" -}}
-<sup class="sidenote-marker" id="sidenote-ref-{{ $n }}"><a href="#sidenote-{{ $n }}" role="doc-noteref">{{ $n }}</a></sup><span
-  class="sidenote"
-  id="sidenote-{{ $n }}"
-  >{{ $note | safeHTML }} <a
-    aria-label="Back to text"
-    class="sidenote-back"
-    href="#sidenote-ref-{{ $n }}"
-    role="doc-backlink"
-    >&#x21a9;</a
-></span>
+{{- $list := .Page.Store.Get "sidenoteList" | default slice -}}
+{{- .Page.Store.Set "sidenoteList" ($list | append (dict "n" $n "note" ($note | safeHTML))) -}}
+<sup class="sidenote-marker" id="sidenote-ref-{{ $n }}"><a
+  aria-describedby="sidenote-{{ $n }}"
+  href="#sidenote-{{ $n }}"
+  role="doc-noteref"
+  >{{ $n }}</a
+  ><span
+    class="sidenote"
+    id="sidenote-{{ $n }}"
+    role="doc-endnote"
+    >{{ $note | safeHTML }} <a
+      aria-label="Back to text"
+      class="sidenote-back"
+      href="#sidenote-ref-{{ $n }}"
+      role="doc-backlink"
+      >&#x21a9;</a
+    ></span
+></sup>

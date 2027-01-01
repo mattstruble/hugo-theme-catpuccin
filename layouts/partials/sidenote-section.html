@@ -1,0 +1,23 @@
+{{/* Collated notes section, rendered after .Content in single.html. Reads
+     the sidenoteList the sidenote shortcode accumulated in the page store;
+     renders nothing on pages without notes. */}}
+{{- $list := .Page.Store.Get "sidenoteList" | default slice -}}
+{{- if $list }}
+<section class="sidenote-section">
+  <h2>Notes</h2>
+  <ol>
+    {{- range $list }}
+    <li id="sidenote-entry-{{ .n }}">
+      {{ .note }}
+      <a
+        aria-label="Back to the text this note annotates"
+        class="sidenote-back"
+        href="#sidenote-ref-{{ .n }}"
+        role="doc-backlink"
+        >&#x21a9;</a
+      >
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
