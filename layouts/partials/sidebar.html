@@ -15,6 +15,9 @@
   {{ if $cv.basics }}
     <aside class="bio">
       {{ partial "json-resume/basics.html" . }}
+      {{ with site.Params.home.profile.subtitle }}
+        <p class="mantra">{{ . }}</p>
+      {{ end }}
 
       {{ if $.Site.Params.tagCloud.enable }}
         <hr />
