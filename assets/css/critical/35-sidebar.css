@@ -1,8 +1,24 @@
 /* The rail is a fixed grid track (25-layout.css); no self-width or
-   centering margins here. */
+   centering margins here. Segments: the bio never scrolls (it would be
+   eaten by the first page-wheel over the rail), the toc box scrolls
+   internally when the toc is long, the tag cloud always stays visible. */
 .sidebar {
   font-family: var(--font-monospace);
   font-size: 0.9rem;
+
+  & .bio {
+    flex: none;
+  }
+
+  & aside.toc {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  & aside:not(.bio):not(.toc) {
+    flex: none;
+  }
 
   & hr {
     margin: 1.5rem auto;
