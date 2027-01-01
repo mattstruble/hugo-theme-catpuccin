@@ -24,7 +24,10 @@ if (column) {
     const want = m.left + m.width / 2 - c.left;
     const lo = half + 8;
     const hi = c.width - half - 8;
-    const center = Math.min(Math.max(want, lo), hi);
+    // Card wider than the column (tiny viewports): centering is the only
+    // sane placement; Math.min(Math.max(want, lo), hi) with lo > hi would
+    // otherwise pin the card hard against one edge.
+    const center = lo > hi ? c.width / 2 : Math.min(Math.max(want, lo), hi);
     card.style.left = `${Math.round(center)}px`;
   };
   const close = (marker) => {

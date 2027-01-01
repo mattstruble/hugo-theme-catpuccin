@@ -1,5 +1,5 @@
 <div class="sidebar">
-  {{ if .Params.toc }}
+  {{ if or .Params.toc .Site.Params.toc }}
     {{ with .TableOfContents }}
       <aside class="toc">
         <nav>

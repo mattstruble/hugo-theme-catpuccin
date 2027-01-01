@@ -8,6 +8,10 @@ html {
   font-family: var(--font-serif);
   font-size: 1rem;
   scroll-behavior: smooth;
+  /* Anchor targets must land below the fixed header, not under it — the
+     header re-shows on up-scroll (header-hide.js), which is exactly when
+     backlink and TOC jumps arrive. --header-h is measured on load. */
+  scroll-padding-top: calc(var(--header-h, 3.5rem) + 0.5rem);
 }
 
 body {

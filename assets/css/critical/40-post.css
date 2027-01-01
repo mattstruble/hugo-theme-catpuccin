@@ -118,6 +118,9 @@
 }
 
 .sidenote {
+  /* border-box so max-width:min(18rem,100%) caps the painted card, not just
+     its content box — content-box left padding+border escaping the cap. */
+  box-sizing: border-box;
   background-color: var(--bg0);
   border: 1px solid var(--bg4);
   border-radius: 6px;
@@ -137,6 +140,16 @@
   transform: translateX(-50%);
   width: max-content;
   z-index: 10;
+}
+
+/* Bridges the marker->card gap so hover persists onto the card (the gap
+   would otherwise fire mouseleave and hide the card mid-move). Margin mode
+   needs no bridge — the note is always visible. */
+.sidenote::before {
+  content: "";
+  display: block;
+  height: 1.2rem;
+  margin-top: -1.2rem;
 }
 
 /* Hover and keyboard focus only — no :target: a persisted URL hash would
@@ -166,6 +179,10 @@
     right: -22rem;
     transform: none;
     width: 20rem;
+
+    &::before {
+      display: none;
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-{{/* Auto-numbered margin note. Markers are lettered (a, b, c…) — numbers
+{{/* Auto-lettered margin note. Markers are lettered (a, b, c…) — numbers
      are reserved for references and citations. Three displays:
      - >=1600px: the note positions absolutely into the right margin track
        (anchored against .post-content, vertically at its marker's line).
@@ -8,6 +8,8 @@
        it stuck after reload, with no way to close it.
      - always: every note is collated in the bottom Footnotes section
        (sidenote-section partial) with backlinks.
+     Margin-mode notes have no collision handling: two markers within ~3
+     lines of each other overlap in the margin — keep them spread out.
      The note lives INSIDE the marker element so the hover popover can
      anchor to it. Keep each note to one paragraph — the span cannot hold
      block-level markdown, so paragraph wrappers are stripped from the
