@@ -1,3 +1,22 @@
+/* Fixed so the nav is reachable at any depth: assets/js/header-hide.js
+   slides it away on scroll-down and back on scroll-up (past a small
+   threshold). A transform creates a containing block, which would clamp the
+   fixed mobile menu overlay to the header box — so the hidden transform is
+   only applied while the menu is closed (the JS re-shows on open), and the
+   transition runs on the class toggle. */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: transform 0.25s ease;
+
+  &.header--hidden {
+    transform: translateY(-100%);
+  }
+}
+
 header {
   display: grid;
   font-family: var(--font-monospace);

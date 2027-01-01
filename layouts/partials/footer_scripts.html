@@ -6,7 +6,8 @@
 {{ $prism := resources.Get "js/prism.js" | resources.ExecuteAsTemplate "js/prism.js" . }}
 {{ $scrollFade := resources.Get "js/scroll-fade.js" }}
 {{ $sidenote := resources.Get "js/sidenote.js" }}
-{{ $bundle := slice $prism $scrollFade $sidenote | resources.Concat "js/main.js" | js.Build $jsBuildOptions }}
+{{ $headerHide := resources.Get "js/header-hide.js" }}
+{{ $bundle := slice $prism $scrollFade $sidenote $headerHide | resources.Concat "js/main.js" | js.Build $jsBuildOptions }}
 {{ $flexsearch := resources.Get "js/flexsearch.js" | resources.ExecuteAsTemplate "js/flexsearch.js" . | js.Build $jsBuildOptions }}
 {{ $mermaid := resources.Get "js/mermaid.js" | resources.ExecuteAsTemplate "js/mermaid.js" . | js.Build $jsBuildOptions }}
 {{ $charts := resources.Get "js/charts.js" | js.Build $jsBuildOptions }}
