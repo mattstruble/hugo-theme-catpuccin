@@ -61,8 +61,8 @@ aside.toc {
 
 /* The site's closing statement (params.home.profile.subtitle), rendered
    by json-resume/basics.html between the blurb and the social icons, on
-   the home page and in the rail. Monospace in an accent color, centered
-   like the bio, no terminal props — plain is the point. */
+   the home page and in the rail. Monospace in an accent color, centered,
+   no terminal props — plain is the point. */
 .mantra {
   color: var(--lavender);
   font-family: var(--font-monospace);

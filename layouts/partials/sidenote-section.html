@@ -9,7 +9,7 @@
   <ol>
     {{- range $list }}
     <li class="sidenote-entry" id="sidenote-entry-{{ .n }}">
-      <span class="sidenote-label">[{{ .label }}]</span>{{ .note }}
+      <span class="sidenote-label"><span aria-hidden="true">[</span>{{ .label }}<span aria-hidden="true">]</span></span>{{ .note }}
       <a
         aria-label="Back to the text this note annotates"
         class="sidenote-back"
