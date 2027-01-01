@@ -79,6 +79,46 @@
   clear: both;
 }
 
+/* Sidenote (sidenote shortcode): auto-numbered note rendered as a small
+   block at its marker position; at --huge it floats into the 20rem margin
+   track reserved by the main grid. The negative right margin pulls the float
+   out of the content column: margin track (20rem, kept in sync with
+   25-layout.css) plus the column gap (2rem). */
+.sidenote-marker a {
+  color: var(--blue);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.sidenote-marker a:hover {
+  color: var(--lavender);
+}
+
+.sidenote {
+  border-left: 2px solid var(--bg4);
+  color: var(--fg2);
+  display: block;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+  padding-left: 0.75rem;
+}
+
+.sidenote-back {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+@media (--huge) {
+  .post-content .sidenote {
+    border-left: none;
+    float: right;
+    clear: right;
+    margin: 0.25rem -22rem 1rem 0;
+    padding-left: 0;
+    width: 20rem;
+  }
+}
+
 .post-content__read-more {
   color: var(--blue);
   margin-top: 1.3rem;

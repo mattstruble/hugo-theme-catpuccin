@@ -1,0 +1,19 @@
+{{/* Auto-numbered margin note: a sup marker at the call site and the note
+     text in the right margin column at --huge (a small block at the marker
+     position below that). Keep each note to one paragraph — the span wrapper
+     cannot hold block-level markdown, so paragraph wrappers are stripped
+     from the rendered inner content. */}}
+{{- $count := .Page.Store.Get "sidenoteCount" | default 0 -}}
+{{- $n := add $count 1 -}}
+{{- .Page.Store.Set "sidenoteCount" $n -}}
+{{- $note := .Inner | markdownify | replaceRE "<p>" "" | replaceRE "</p>" "" -}}
+<sup class="sidenote-marker" id="sidenote-ref-{{ $n }}"><a href="#sidenote-{{ $n }}" role="doc-noteref">{{ $n }}</a></sup><span
+  class="sidenote"
+  id="sidenote-{{ $n }}"
+  >{{ $note | safeHTML }} <a
+    aria-label="Back to text"
+    class="sidenote-back"
+    href="#sidenote-ref-{{ $n }}"
+    role="doc-backlink"
+    >&#x21a9;</a
+></span>

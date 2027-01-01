@@ -8,12 +8,29 @@
   height: 100vh;
 }
 
+/* Mobile-first ladder: single centered column; at --lg the 15rem rail
+   (sticky TOC/bio/tags) joins; at --huge the 20rem margin track is reserved
+   for sidenote floats (see 40-post.css — keep the 20rem in sync with the
+   sidenote width and its negative margin). The fixed rail track also removes
+   the old 992-1035px band where the fr sidebar track collapsed near zero. */
 main {
   align-items: start;
+  column-gap: 2rem;
   display: grid;
   grid-area: main;
-  grid-template-areas: "empty content sidebar";
-  grid-template-columns: 1fr minmax(0, 1000px) 4fr;
+  grid-template-areas: "content";
+  grid-template-columns: minmax(0, 62.5rem);
+  justify-content: center;
+
+  @media (--lg) {
+    grid-template-areas: "rail content";
+    grid-template-columns: 15rem minmax(0, 62.5rem);
+  }
+
+  @media (--huge) {
+    grid-template-areas: "rail content margin";
+    grid-template-columns: 15rem minmax(0, 62.5rem) 20rem;
+  }
 }
 
 header {
@@ -43,8 +60,11 @@ footer {
 .sidebar {
   display: none;
   flex-direction: column;
-  grid-area: sidebar;
+  grid-area: rail;
   margin-top: 3rem;
+  /* A long TOC must stay reachable on short viewports. */
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
   position: sticky;
   top: 2rem;
 

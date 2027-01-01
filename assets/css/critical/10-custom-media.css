@@ -7,3 +7,4 @@
 @custom-media --lg (min-width: 992px);
 @custom-media --xl (min-width: 1200px);
 @custom-media --xxl (min-width: 1400px);
+@custom-media --huge (min-width: 1600px);

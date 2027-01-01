@@ -505,3 +505,16 @@ elements, which are themed per-property.
   }
 }
 {{< /chart >}}
+
+## Margin notes
+
+The `sidenote` shortcode places an auto-numbered note in the right margin on
+wide screens (≥1600px) and as a small block at the marker position below
+that. Resize the window to watch it move between the two.
+
+The render takes the cats' photos as input{{< sidenote >}}not just text — the
+reference photos condition the whole pipeline{{< /sidenote >}}, and it can't
+co-tenant with interactive serving{{< sidenote >}}it peaks at 16.8 GiB of a
+24 GiB card{{< /sidenote >}}, so the card has to be handed over. Notes support
+**markdown** — links like [this one](https://gohugo.io), `inline code`, and
+backlinks (↩) home. Keep each note to one paragraph.
