@@ -143,12 +143,12 @@ weight = 40
 
 [languages]
 [languages.en]
-languageName = "English"
+label = "English"
 weight = 10
 [languages.en.params.jsonResume]
 present = "present"
 [languages.de]
-languageName = "Deutsch"
+label = "Deutsch"
 weight = 20
 [languages.de.params.jsonResume]
 present = "heute"

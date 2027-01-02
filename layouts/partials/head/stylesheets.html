@@ -7,8 +7,7 @@
 {{ $prismLight := resources.Get "prism-themes/prism-coldark-cold.css" }}
 
 {{ if hugo.IsProduction }}
-  {{ $critical = $critical | resources.PostProcess }}
-  {{ $nonCritical = $nonCritical | fingerprint "sha512" | resources.PostProcess }}
+  {{ $nonCritical = $nonCritical | fingerprint "sha512" }}
   {{ $prismDark = $prismDark | minify | fingerprint "sha512" }}
   {{ $prismLight = $prismLight | minify | fingerprint "sha512" }}
 {{ end }}
