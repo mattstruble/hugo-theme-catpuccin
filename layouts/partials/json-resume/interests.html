@@ -1,0 +1,14 @@
+{{/* Project-level override of hugo-mod-json-resume: the module partial uses .Site.Data (removed in Hugo 0.156); this hugo.Data copy shadows the module template until upstream ships a fix, then it can be removed. */}}
+{{ $cv := index hugo.Data.json_resume $.Site.Language.Lang }}
+{{ with $cv.interests }}
+  <div class="jr__list jr-interests__list">
+    <ul>
+      {{ range . }}
+        <li class="jr__item jr-interests__item">
+          {{ .name }} —
+          {{ delimit .keywords ", " }}
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+{{ end }}

@@ -43,6 +43,210 @@
   font-family: var(--font-sans-serif);
 }
 
+/* Inline mode: chart/codecard/mermaid shortcodes take an `inline` flag and an
+   optional `side` (default right) to float beside the prose. Full-width block
+   below --md. The explicit percentage width on the float gives Chart.js a
+   stable container to measure against. display:block defeats the base
+   figure{display:inline-block} rule so the collapsed (mobile) state is a true
+   block, not a baselined inline-block.
+   ponytail: floats only — adjacent inline floats do fit side-by-side on one
+   line automatically, but shaped wrapping or true column layouts would need
+   shape-outside/grid; no post has needed either yet. */
+.post-content .inline {
+  display: block;
+  width: 100%;
+}
+
+@media (--md) {
+  .post-content .inline {
+    width: var(--inline-width, 33%);
+  }
+
+  .post-content .inline-right {
+    float: right;
+    margin: 0.25rem 0 1rem 1.5rem;
+  }
+
+  .post-content .inline-left {
+    float: left;
+    margin: 0.25rem 1.5rem 1rem 0;
+  }
+}
+
+.post-content::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Sidenote (sidenote shortcode): auto-numbered note with three displays —
+   in the right margin at --huge, a hover/focus popover below that, and
+   always collated in the bottom Footnotes section (sidenote-section
+   partial). The note is absolutely positioned against .post-content
+   (position: relative): its auto top keeps it on the marker's line, and
+   right: -22rem lands it in the 20rem margin track plus the 2rem column
+   gap (keep in sync with 25-layout.css). The popover is centered on the
+   column and capped at min(18rem, 100%) — never wider than the column,
+   so it cannot reach the viewport edges at any width — and overflow-wrap
+   contains long tokens (URLs) inside the box in both modes. The column
+   centering is the no-JS fallback: assets/js/sidenote.js re-anchors the
+   open card at its marker, clamped to the column, on hover/focus. */
+.post-content {
+  position: relative;
+}
+
+/* normalize.css sets sub,sup { position: relative }, which would make the
+   ~10px marker the containing block for the absolutely-positioned note:
+   its max-width: 100% would collapse to the marker's width, and left: 50%
+   would anchor the popover at the marker instead of the column (running
+   off-screen at edge markers). Go back to static so the note positions
+   against .post-content, and restore the raised marker that normalize's
+   relative positioning was compensating for. */
+.sidenote-marker {
+  position: static;
+  vertical-align: super;
+}
+
+/* Footnote labels are peach — deliberately not the link blue: they are
+   markers, not navigation, and a colorblind reader gets the bracket shape
+   cue instead of a second blue element. Scoped to .post-content so the
+   rule ties with .post-content a (0,2,0) and wins on cascade order — a
+   bare .sidenote-marker a loses to the prose link rule and renders blue. */
+.post-content .sidenote-marker a {
+  color: var(--peach);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+/* Hovering either half of the pair raises both to the main content color:
+   the note span lives inside the marker sup, so :hover on the sup covers
+   hovering the gutter note too. */
+.post-content .sidenote-marker:hover a {
+  color: var(--fg);
+}
+
+.post-content .sidenote-marker:hover .sidenote {
+  color: var(--fg);
+}
+
+.sidenote {
+  /* border-box so max-width:min(18rem,100%) caps the painted card, not just
+     its content box — content-box left padding+border escaping the cap. */
+  box-sizing: border-box;
+  background-color: var(--bg0);
+  border: 1px solid var(--bg4);
+  border-radius: 6px;
+  box-shadow: 0 0.25rem 0.75rem var(--bg1);
+  /* Dimmer than the prose: the margin should not compete with the text. */
+  color: var(--gray3);
+  display: none;
+  font-size: 0.85rem;
+  left: 50%;
+  line-height: 1.4;
+  margin-top: 1.2rem;
+  max-width: min(18rem, 100%);
+  overflow-wrap: break-word;
+  padding: 0.5rem 0.75rem;
+  position: absolute;
+  text-align: left;
+  top: auto;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 10;
+}
+
+/* Bridges the marker->card gap so hover persists onto the card (the gap
+   would otherwise fire mouseleave and hide the card mid-move). Margin mode
+   needs no bridge — the note is always visible. */
+.sidenote::before {
+  content: "";
+  display: block;
+  height: 1.2rem;
+  margin-top: -1.2rem;
+}
+
+/* Hover and keyboard focus only — no :target: a persisted URL hash would
+   reopen the popover stuck after reload, with no way to close it. Markers
+   link to the bottom Footnotes section instead (see the shortcode). */
+.sidenote-marker:hover .sidenote,
+.sidenote-marker:focus-within .sidenote {
+  display: block;
+}
+
+.sidenote-back {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+@media (--huge) {
+  /* Float instead of absolute so collision handling is free: clear:right
+     stacks later notes below earlier ones instead of overlapping them. The
+     float's containing block is the paragraph, and the negative right
+     margin lands it in the 20rem margin track (kept in sync with
+     25-layout.css) plus the 2rem column gap. */
+  .post-content .sidenote {
+    border: none;
+    border-left: 2px solid var(--bg4);
+    border-radius: 0;
+    box-shadow: none;
+    clear: right;
+    display: block;
+    float: right;
+    left: auto;
+    margin: 0.25rem -22rem 1rem 0;
+    max-width: 20rem;
+    padding: 0 0 0 0.75rem;
+    position: static;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 20rem;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* Collated notes section (sidenote-section partial), rendered after the
+   article content on pages that use sidenotes. */
+.sidenote-section {
+  border-top: 1px solid var(--bg4);
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+}
+
+.sidenote-section h2 {
+  font-size: 1.4rem;
+}
+
+.sidenote-section ol {
+  font-size: 0.9rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+/* The gutter memo starts with the same bracketed label as the in-text
+   marker. */
+.sidenote .sidenote-label {
+  margin-right: 0.5rem;
+}
+
+.sidenote:hover,
+.sidenote:hover .sidenote-label {
+  color: var(--fg);
+}
+
+.sidenote-label {
+  color: var(--peach);
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.sidenote-section li {
+  margin: 0.5rem 0;
+}
+
 .post-content__read-more {
   color: var(--blue);
   margin-top: 1.3rem;

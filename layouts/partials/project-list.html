@@ -1,6 +1,4 @@
 <section class="grid">
-  <div class="grid-sizer"></div>
-  <div class="gutter-sizer"></div>
 {{ range $pageIndex, $page := .Pages }}
   {{ if $page.Params.external_url }}
   <a class="grid-item" href="{{ $page.Params.external_url }}" class="link--external" target="_blank" rel="noreferrer">

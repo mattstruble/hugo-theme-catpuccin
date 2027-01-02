@@ -29,6 +29,11 @@ function setTheme(theme) {
     element.appendChild(element.nextElementSibling.content.cloneNode(true));
   });
   window.initializeAndRunMermaid?.();
+
+  // Charts read their colors from CSS variables, so they need to re-resolve
+  // them now that the data-theme attribute has changed.
+  document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+
   // Store user preference
   localStorage.setItem("theme", theme);
 }

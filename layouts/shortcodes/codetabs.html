@@ -1,0 +1,42 @@
+{{/* Tabbed code variants. Inner content is split into tabs by lines of the form
+     `<!-- tab: Title -->`; each tab body is markdown, so it holds a fenced code
+     block. The first tab is open on load and no tab content is lazy, so the
+     page works without JavaScript except for switching. */}}
+{{ $count := .Page.Store.Get "codetabsCount" | default 0 }}
+{{ .Page.Store.Set "codetabsCount" (add $count 1) }}
+{{ $id := printf "codetabs-%d" $count }}
+{{ $chunks := after 1 (split .Inner "<!-- tab:") }}
+<div class="codetabs" id="{{ $id }}" data-codetabs>
+  <div class="codetabs-bar" role="tablist">
+    {{ range $i, $chunk := $chunks }}
+    {{ $parts := split $chunk "-->" }}
+    <button type="button" role="tab" class="codetabs-tab{{ if eq $i 0 }} is-active{{ end }}" id="{{ $id }}-tab-{{ $i }}" data-tab="{{ $id }}-panel-{{ $i }}" aria-controls="{{ $id }}-panel-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ index $parts 0 | strings.TrimSpace | plainify }}</button>
+    {{ end }}
+  </div>
+  {{ range $i, $chunk := $chunks }}
+  {{ $parts := split $chunk "-->" }}
+  <div class="codetabs-panel{{ if eq $i 0 }} is-active{{ end }}" id="{{ $id }}-panel-{{ $i }}" role="tabpanel" aria-labelledby="{{ $id }}-tab-{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+    {{ delimit (after 1 $parts) "-->" | markdownify }}
+  </div>
+  {{ end }}
+</div>
+<script>
+  (function () {
+    var root = document.getElementById({{ $id | jsonify }});
+    if (!root) return;
+    root.querySelector(".codetabs-bar").addEventListener("click", function (event) {
+      var button = event.target.closest(".codetabs-tab");
+      if (!button) return;
+      root.querySelectorAll(".codetabs-tab").forEach(function (tab) {
+        var selected = tab === button;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+      root.querySelectorAll(".codetabs-panel").forEach(function (panel) {
+        var shown = panel.id === button.dataset.tab;
+        panel.hidden = !shown;
+        panel.classList.toggle("is-active", shown);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,17 @@
+{{/* Collated References section, rendered after .Content in single.html.
+     Reads the refList the ref shortcode accumulated in the page store
+     (first-use entries, numbered by front-matter order); renders nothing
+     on pages without references. */}}
+{{- $list := sort (.Page.Store.Get "refList" | default slice) "n" -}}
+{{- if $list }}
+<section class="sidenote-section">
+  <h2>References</h2>
+  <ol>
+    {{- range $list }}
+    <li class="sidenote-entry" id="ref-entry-{{ .n }}">
+      <span class="sidenote-label"><span aria-hidden="true">[</span>{{ .n }}<span aria-hidden="true">]</span></span>{{ .text }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}

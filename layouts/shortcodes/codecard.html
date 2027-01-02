@@ -1,0 +1,20 @@
+{{/* A titled code block with an optional "Given" / "Return" line under the title.
+     Inner content is markdown, so it holds a fenced code block and renders with
+     the same highlighting as any other code on the page. */}}
+{{/* `inline` floats the card beside the prose (optional `side`: left|right, default right). */}}
+{{ $inline := or (eq (string (.Get "inline")) "true") (eq (.Get 0) "inline") }}
+{{ $side := cond (eq (.Get "side") "left") "left" "right" }}
+{{ $title := .Get "title" }}
+{{ $given := .Get "given" }}
+{{ $returns := .Get "returns" }}
+{{ $lang := .Get "lang" }}
+<figure class="codecard{{ with $lang }} language-{{ . }}{{ end }}{{ if $inline }} inline inline-{{ $side }}{{ end }}">
+  {{ with $title }}<figcaption class="codecard-title">{{ . }}</figcaption>{{ end }}
+  {{ if or $given $returns }}
+  <div class="codecard-meta">
+    {{ with $given }}<span><strong>Given:</strong> {{ . | markdownify }}</span>{{ end }}
+    {{ with $returns }}<span><strong>Return:</strong> {{ . | markdownify }}</span>{{ end }}
+  </div>
+  {{ end }}
+  <div class="codecard-body">{{ .Inner | markdownify }}</div>
+</figure>

@@ -7,6 +7,12 @@
   "bugs": {
     "url": "https://github.com/mattstruble/hugo-theme-catpuccin/issues"
   },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead"
+  ],
   "comments": {
     "dependencies": {
       "@tabler/icons": "project",

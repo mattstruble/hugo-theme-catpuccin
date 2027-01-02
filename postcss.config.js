@@ -1,5 +1,14 @@
 const path = require("path");
 
+// Hugo >=0.161 runs PostCSS under Node's permission model, which restricts
+// filesystem reads to the project directory. Browserslist otherwise walks
+// parent directories looking for config and browserslist-stats.json, which
+// trips ERR_ACCESS_DENIED and fails the build. Keep its search inside the
+// project root; the resolved targets are unchanged.
+if (!process.env.BROWSERSLIST_ROOT_PATH) {
+  process.env.BROWSERSLIST_ROOT_PATH = __dirname;
+}
+
 module.exports = () => ({
   plugins: [
     require("postcss-import")({
@@ -31,7 +40,14 @@ module.exports = () => ({
               let els = JSON.parse(content).htmlElements;
               return els.tags.concat(els.classes, els.ids);
             },
-            safelist: ["data-theme"],
+            // can-scroll-* (scroll-fade.js) and header--hidden (header-hide.js)
+            // are toggled at runtime, so they never appear in hugo_stats.json.
+            safelist: [
+              "data-theme",
+              "can-scroll-left",
+              "can-scroll-right",
+              "header--hidden",
+            ],
           }),
         ]
       : []),

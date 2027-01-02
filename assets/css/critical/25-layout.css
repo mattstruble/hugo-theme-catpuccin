@@ -4,16 +4,38 @@
     "header"
     "main"
     "footer";
-  grid-template-rows: auto 1fr auto;
+  /* The header is position:fixed (30-header.css) and out of grid flow, so
+     the row must reserve its height explicitly -- otherwise the home page,
+     whose template has no <main>, puts the profile at y=0 under it. The
+     var is measured by assets/js/header-hide.js; 3.5rem is the no-JS
+     fallback. */
+  grid-template-rows: var(--header-h, 3.5rem) 1fr auto;
   height: 100vh;
 }
 
+/* Mobile-first ladder: single centered column; at --lg the 15rem rail
+   (sticky TOC/bio/tags) joins; at --huge the 20rem margin track is reserved
+   for sidenote floats (see 40-post.css — keep the 20rem in sync with the
+   sidenote width and its negative margin). The fixed rail track also removes
+   the old 992-1035px band where the fr sidebar track collapsed near zero. */
 main {
   align-items: start;
+  column-gap: 2rem;
   display: grid;
   grid-area: main;
-  grid-template-areas: "empty content sidebar";
-  grid-template-columns: 1fr minmax(0, 1000px) 4fr;
+  grid-template-areas: "content";
+  grid-template-columns: minmax(0, 62.5rem);
+  justify-content: center;
+
+  @media (--lg) {
+    grid-template-areas: "rail content";
+    grid-template-columns: 15rem minmax(0, 62.5rem);
+  }
+
+  @media (--huge) {
+    grid-template-areas: "rail content margin";
+    grid-template-columns: 15rem minmax(0, 62.5rem) 20rem;
+  }
 }
 
 header {
@@ -37,16 +59,24 @@ footer {
 .profile {
   grid-area: main;
   margin: auto;
+  /* Clears the fixed header when the content outgrows the row and can no
+     longer center. */
+  padding-top: 1rem;
   width: 50%;
 }
 
 .sidebar {
   display: none;
   flex-direction: column;
-  grid-area: sidebar;
+  grid-area: rail;
   margin-top: 3rem;
+  /* The rail is a pinned box whose whole content (bio, toc, tags) scrolls
+     internally as one unit — independent of the page scroll. The top
+     offset clears the fixed header. */
+  max-height: calc(100vh - var(--header-h, 3.5rem) - 4rem);
+  overflow-y: auto;
   position: sticky;
-  top: 2rem;
+  top: calc(var(--header-h, 3.5rem) + 2rem);
 
   @media (--lg) {
     display: flex;

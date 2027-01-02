@@ -1,0 +1,57 @@
+{{/* Numbered reference marker: {{< ref "key" >}} looks up "key" in the
+     page's `references:` front-matter list ([{key = "...", text = "..."}])
+     and renders the entry's position as [n] — numbering follows the list
+     order (IEEE-style), so the same key always gets the same number.
+     - First use: marker + note in the right margin (stacking with footnote
+       notes on the shared float chain).
+     - Repeat uses: marker only, linking to the References entry — the note
+       is already on the margin at first use.
+     - Unknown keys fail the build (errorf): authoring errors should be
+       loud. Multiple refs in one line just concatenate: [1][2]. */}}
+{{- $key := "" -}}
+{{- if .IsNamedParams -}}
+{{- $key = .Get "key" -}}
+{{- else -}}
+{{- $key = .Get 0 -}}
+{{- end -}}
+{{- $refs := .Page.Params.references | default slice -}}
+{{- $n := 0 -}}
+{{- range $i, $r := $refs -}}
+{{- if eq $r.key $key -}}{{- $n = add $i 1 -}}{{- end -}}
+{{- end -}}
+{{- if eq $n 0 -}}
+{{- errorf "ref %q is not in the references front matter of %s" $key .Page.File.Path -}}
+{{- end -}}
+{{- $entry := index $refs (sub $n 1) -}}
+{{- $text := $entry.text | default "" | markdownify | replaceRE "<p>" "" | replaceRE "</p>" "" -}}
+{{- $list := .Page.Store.Get "refList" | default slice -}}
+{{- $shown := .Page.Store.Get "refShown" | default slice -}}
+{{- $first := true -}}
+{{- range $shown -}}{{- if eq . $key -}}{{- $first = false -}}{{- end -}}{{- end -}}
+{{- if $first -}}
+{{- .Page.Store.Set "refShown" ($shown | append $key) -}}
+{{- .Page.Store.Set "refList" ($list | append (dict "n" $n "text" ($text | safeHTML))) -}}
+<sup class="sidenote-marker" id="ref-marker-{{ $n }}"><a
+  aria-describedby="ref-note-{{ $n }}"
+  href="#ref-entry-{{ $n }}"
+  role="doc-noteref"
+  ><span aria-hidden="true">[</span>{{ $n }}<span aria-hidden="true">]</span></a
+  ><span
+    class="sidenote"
+    id="ref-note-{{ $n }}"
+    role="doc-endnote"
+    ><span class="sidenote-label"><span aria-hidden="true">[</span>{{ $n }}<span aria-hidden="true">]</span></span>{{ $text | safeHTML }} <a
+      aria-label="Back to text"
+      class="sidenote-back"
+      href="#ref-marker-{{ $n }}"
+      role="doc-backlink"
+      >&#x21a9;</a
+    ></span
+></sup>
+{{- else -}}
+<sup class="sidenote-marker" id="ref-repeat-{{ $n }}-{{ len $shown }}"><a
+  href="#ref-entry-{{ $n }}"
+  role="doc-noteref"
+  ><span aria-hidden="true">[</span>{{ $n }}<span aria-hidden="true">]</span></a
+></sup>
+{{- end }}

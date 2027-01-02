@@ -1,27 +1,13 @@
 .grid {
   margin: 0 auto;
   padding: 0;
-}
-
-.grid-sizer,
-.grid-item {
-  width: 30%;
-}
-.grid-item--width-m {
-  width: 60%;
-}
-.grid-item--width-l {
-  width: 90%;
-}
-
-.gutter-sizer {
-  width: 1em;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1em;
 }
 
 .grid-item {
-  float: left;
   display: block;
-  margin-bottom: 1em;
   padding: 0;
   border: none;
   border-radius: 10px;
@@ -35,6 +21,10 @@
 }
 
 .grid-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border: none;
 }
 
@@ -63,13 +53,8 @@
   font-size: 80%;
 }
 
-@media (max-width: 600px) {
-  .grid-sizer,
-  .grid-item {
-    width: 100%;
-    max-width: 100%;
-  }
+@media (max-width: 400px) {
   .grid {
-    margin: 0;
+    grid-template-columns: 1fr;
   }
 }

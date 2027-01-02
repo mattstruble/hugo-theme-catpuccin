@@ -1,5 +1,13 @@
-<pre class="mermaid">
+{{/* `inline` floats the diagram beside the prose (optional `side`: left|right, default right).
+     The figure wrapper keeps the float stable whether mermaid.run() mutates the pre
+     in place or replaces it. */}}
+{{- $inline := or (eq (string (.Get "inline")) "true") (eq (.Get 0) "inline") -}}
+{{- $side := cond (eq (.Get "side") "left") "left" "right" -}}
+{{ if $inline }}<figure class="inline inline-{{ $side }}">
+{{ end }}<pre class="mermaid">
   {{- .Inner | safeHTML }}
 </pre>
 <template>{{- .Inner | safeHTML }}</template>
+{{ if $inline }}</figure>
+{{ end }}
 {{- .Page.Store.Set "hasMermaid" true -}}

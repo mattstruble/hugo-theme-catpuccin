@@ -1,9 +1,9 @@
+/* The rail is a fixed grid track (25-layout.css); no self-width or
+   centering margins here. Its content scrolls as one unit inside the
+   pinned box (25-layout.css). */
 .sidebar {
   font-family: var(--font-monospace);
-  max-width: 350px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 2.5rem;
+  font-size: 0.9rem;
 
   & hr {
     margin: 1.5rem auto;
@@ -12,10 +12,17 @@
   & svg {
     fill: var(--fg);
   }
+
+  /* Shrink the bio photo inside the rail only; the CV page keeps the
+     full-size 250px image (45-json-resume.css). */
+  & .jr-basics__image {
+    height: 160px;
+    width: 160px;
+  }
 }
 
 .sidebar__heading {
-  font-size: 1.3rem;
+  font-size: 1.1rem;
 }
 
 aside.toc {
@@ -51,6 +58,18 @@ aside.toc {
 .jr-basics__image {
   background: var(--bg1);
   border: 2px solid var(--bg2);
+}
+
+/* The site's closing statement (params.home.profile.subtitle), rendered
+   by json-resume/basics.html between the blurb and the social icons, on
+   the home page and in the rail. Monospace in an accent color, centered,
+   no terminal props — plain is the point. */
+.mantra {
+  color: var(--lavender);
+  font-family: var(--font-monospace);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  text-align: center;
 }
 
 .jr-basics__summary {

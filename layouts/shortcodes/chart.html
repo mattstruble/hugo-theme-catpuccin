@@ -1,0 +1,14 @@
+{{/* Inner content is a Chart.js config in native { type, data, options } form. Colors are left to assets/js/charts.js, which resolves them from the active catppuccin CSS custom properties.
+     `inline` floats the chart beside the prose (optional `side`: left|right, default right). */}}
+{{- $inline := or (eq (string (.Get "inline")) "true") (eq (.Get 0) "inline") -}}
+{{- $side := cond (eq (.Get "side") "left") "left" "right" -}}
+{{- $count := .Page.Store.Get "chartCount" | default 0 -}}
+{{- .Page.Store.Set "chartCount" (add $count 1) -}}
+{{- .Page.Store.Set "hasChart" true -}}
+{{- $id := printf "chart-%d" $count -}}
+<figure class="chart{{ if $inline }} inline inline-{{ $side }}{{ end }}">
+  <canvas id="{{ $id }}"></canvas>
+  <script type="application/json" data-chart-config="{{ $id }}">
+    {{- ((.Inner | transform.Unmarshal) | jsonify) | safeJS -}}
+  </script>
+</figure>
