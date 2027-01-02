@@ -57,7 +57,7 @@ aside.toc {
 
 .jr-basics__image {
   background: var(--bg1);
-  border: 3px solid var(--bg2);
+  border: 2px solid var(--bg2);
 }
 
 /* The site's closing statement (params.home.profile.subtitle), rendered

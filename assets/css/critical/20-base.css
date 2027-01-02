@@ -43,15 +43,9 @@ a.link--external::after {
 
 img,
 video {
-  border: 3px solid var(--bg1);
+  border: 2px solid var(--bg1);
   height: auto;
   max-width: 100%;
-}
-
-/* Rendered graphics frame like images — no hard edges against the page. */
-.chart canvas,
-.mermaid svg {
-  border: 3px solid var(--bg1);
 }
 
 figure {
